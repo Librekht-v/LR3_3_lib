@@ -3,7 +3,7 @@
 
 ## Структура проекта
 
-- `cpp/` — многофайловая реализация на C++17:
+- `cpp/` — многофайловый проект:
   - `include/`, `src/` — классы структур данных (`ArrayStructure`, `SinglyLinkedList`, `DoublyLinkedList`, `StackStructure`, `QueueStructure`, `CompleteBinaryTree`, `LinearProbingHashTable`, `DoubleHashingHashTable`) с текстовой и бинарной сериализацией.
   - `tests/` — юнит-тесты в `GoogleTest`, `Boost.Test` и `Catch2`.
   - `bench/` — бенчмарки производительности в `Google Benchmark`.
