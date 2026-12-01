@@ -1,6 +1,5 @@
-# Лабораторная работа №3 — Объектно-ориентированное программирование
-
-Вариант 13 (нечётный). Студент: Либрехт Виталий Юрьевич, гр. АИ-52.
+ЛР3 - ООП
+Вариант 13 
 
 ## Структура проекта
 
@@ -14,28 +13,3 @@
   - `main.go` — демонстрационная программа.
 - `assets/` — скриншоты работы линтеров, тестов, отчётов о покрытии, бенчмарков и UML-диаграммы.
 - `report/` — отчёт по лабораторной работе (`ЛР3_ЛИБРЕХТ_АИ52.docx`).
-
-## Сборка и проверка
-
-### C++
-
-```bash
-cd cpp
-./build_reports.sh
-./build_app/lab3
-./build_app/lab3_bench
-cppcheck --enable=warning,style,performance,portability --std=c++17 --suppress=missingIncludeSystem -Iinclude src tests bench
-```
-
-### Go
-
-```bash
-cd go
-go build -o lab3-go .
-./lab3-go
-go test -v -coverprofile=coverage.out ./structures
-go tool cover -html=coverage.out -o coverage.html
-go test -bench=. -benchmem ./structures
-go vet ./...
-golangci-lint run ./...
-```
