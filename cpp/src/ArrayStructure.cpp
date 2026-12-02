@@ -1,12 +1,20 @@
 #include "ArrayStructure.hpp"
 #include "SerializationUtils.hpp"
 
+#include <algorithm>
+#include <cstdint>
+#include <fstream>
+#include <sstream>
 #include <stdexcept>
 #include <utility>
 
 using namespace std;
 
-// конструктор копирования
+namespace {
+const uint64_t kMaxArraySize = 10000000ULL;
+}
+
+//КП
 ArrayStructure::ArrayStructure(const ArrayStructure& other) {
     reserve(other.size_);
     for (size_t i = 0; i < other.size_; ++i) {
@@ -15,7 +23,7 @@ ArrayStructure::ArrayStructure(const ArrayStructure& other) {
     size_ = other.size_;
 }
 
-// конструктор перемещения
+//КПЕР
 ArrayStructure::ArrayStructure(ArrayStructure&& other) noexcept
     : data_(other.data_), size_(other.size_), capacity_(other.capacity_) {
     other.data_ = nullptr;
@@ -23,7 +31,7 @@ ArrayStructure::ArrayStructure(ArrayStructure&& other) noexcept
     other.capacity_ = 0;
 }
 
-// оператор присваивания копированием
+//ОПК
 ArrayStructure& ArrayStructure::operator=(const ArrayStructure& other) {
     if (this == &other) {
         return *this;
@@ -35,7 +43,7 @@ ArrayStructure& ArrayStructure::operator=(const ArrayStructure& other) {
     return *this;
 }
 
-// оператор присваивания перемещением
+//ОПП
 ArrayStructure& ArrayStructure::operator=(ArrayStructure&& other) noexcept {
     if (this == &other) {
         return *this;
@@ -50,12 +58,12 @@ ArrayStructure& ArrayStructure::operator=(ArrayStructure&& other) noexcept {
     return *this;
 }
 
-// деструктор освобождает выделенную память
+//деструктор
 ArrayStructure::~ArrayStructure() {
     delete[] data_;
 }
 
-// расширение буфера при нехватке места
+//расширение буфера
 void ArrayStructure::reserve(size_t requiredCapacity) {
     if (requiredCapacity <= capacity_) {
         return;
@@ -132,49 +140,101 @@ void ArrayStructure::clear() {
     capacity_ = 0;
 }
 
-vector<string> ArrayStructure::values() const {
-    vector<string> result;
-    result.reserve(size_);
-    for (size_t i = 0; i < size_; ++i) {
-        result.push_back(data_[i]);
-    }
-    return result;
-}
-
 string ArrayStructure::toString() const {
-    return joinValues(values());
+    ostringstream output;
+    output << "[";
+    for (size_t i = 0; i < size_; ++i) {
+        if (i != 0) {
+            output << ", ";
+        }
+        output << data_[i];
+    }
+    output << "]";
+    return output.str();
 }
 
 bool ArrayStructure::saveText(const string& filename) const {
-    return saveStringsText(filename, values());
+    ofstream out(filename);
+    if (!out.is_open()) {
+        return false;
+    }
+    out << size_ << "\n";
+    for (size_t i = 0; i < size_; ++i) {
+        out << escapeLine(data_[i]) << "\n";
+    }
+    return out.good();
 }
 
 bool ArrayStructure::loadText(const string& filename) {
-    vector<string> items;
-    if (!loadStringsText(filename, items)) {
+    ifstream in(filename);
+    if (!in.is_open()) {
         return false;
     }
-    clear();
-    reserve(items.size());
-    for (const string& item : items) {
-        pushBack(item);
+    string header;
+    if (!getline(in, header)) {
+        return false;
     }
+    size_t count = 0;
+    try {
+        size_t pos = 0;
+        unsigned long long parsed = stoull(header, &pos);
+        if (pos != header.size() || parsed > kMaxArraySize) {
+            return false;
+        }
+        count = static_cast<size_t>(parsed);
+    } catch (...) {
+        return false;
+    }
+
+    ArrayStructure loaded;
+    loaded.reserve(count);
+    for (size_t i = 0; i < count; ++i) {
+        string line;
+        if (!getline(in, line)) {
+            return false;
+        }
+        loaded.pushBack(unescapeLine(line));
+    }
+    *this = std::move(loaded);
     return true;
 }
 
 bool ArrayStructure::saveBinary(const string& filename) const {
-    return saveStringsBinary(filename, values());
+    ofstream out(filename, ios::binary);
+    if (!out.is_open()) {
+        return false;
+    }
+    uint64_t count = static_cast<uint64_t>(size_);
+    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+    if (!out.good()) {
+        return false;
+    }
+    bool ok = all_of(data_, data_ + size_, [&out](const string& item) {
+        return writeBinaryString(out, item);
+    });
+    return ok && out.good();
 }
 
 bool ArrayStructure::loadBinary(const string& filename) {
-    vector<string> items;
-    if (!loadStringsBinary(filename, items)) {
+    ifstream in(filename, ios::binary);
+    if (!in.is_open()) {
         return false;
     }
-    clear();
-    reserve(items.size());
-    for (const string& item : items) {
-        pushBack(item);
+    uint64_t count = 0;
+    in.read(reinterpret_cast<char*>(&count), sizeof(count));
+    if (!in.good() || count > kMaxArraySize) {
+        return false;
     }
+
+    ArrayStructure loaded;
+    loaded.reserve(static_cast<size_t>(count));
+    for (uint64_t i = 0; i < count; ++i) {
+        string value;
+        if (!readBinaryString(in, value)) {
+            return false;
+        }
+        loaded.pushBack(std::move(value));
+    }
+    *this = std::move(loaded);
     return true;
 }

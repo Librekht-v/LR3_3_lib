@@ -2,11 +2,9 @@
 
 #include <cstddef>
 #include <string>
-#include <vector>
 
 using namespace std;
 
-// класс динамического массива строк
 class ArrayStructure {
 public:
     ArrayStructure() = default;
@@ -24,8 +22,7 @@ public:
     size_t length() const;
     bool empty() const;
     void clear();
-    vector<string> values() const;
-    string toString() const;
+    string toString() const; //фулл
 
     bool saveText(const string& filename) const;
     bool loadText(const string& filename);

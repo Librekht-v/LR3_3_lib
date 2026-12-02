@@ -12,7 +12,7 @@
 using namespace std;
 
 int main() {
-    // демонстрация работы всех классов структур данных
+    //демо структур
     ArrayStructure arr;
     arr.pushBack("alpha");
     arr.pushBack("gamma");
@@ -58,7 +58,7 @@ int main() {
     cout << "CompleteBinaryTree: " << tree.toString()
          << " (isComplete=" << (tree.isComplete() ? "true" : "false") << ")\n";
 
-    // демонстрация текстовой и бинарной сериализации
+    //сериализация
     cout << "\n--- Сериализация и десериализация ---\n";
     arr.saveText("/tmp/lr3_arr.txt");
     ArrayStructure arrFromText;

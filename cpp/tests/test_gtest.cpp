@@ -14,7 +14,7 @@
 
 using namespace std;
 
-// тесты динамического массива
+//массив
 TEST(ArrayStructureTest, PushInsertGetSetRemove) {
     ArrayStructure arr;
     EXPECT_TRUE(arr.empty());
@@ -67,12 +67,16 @@ TEST(ArrayStructureTest, SerializationTextAndBinary) {
     EXPECT_TRUE(arr.saveText("gtest_arr.txt"));
     ArrayStructure fromText;
     EXPECT_TRUE(fromText.loadText("gtest_arr.txt"));
-    EXPECT_EQ(fromText.values(), arr.values());
+    EXPECT_EQ(fromText.toString(), arr.toString());
+    EXPECT_EQ(fromText.length(), arr.length());
+    EXPECT_EQ(fromText.get(1), arr.get(1));
 
     EXPECT_TRUE(arr.saveBinary("gtest_arr.bin"));
     ArrayStructure fromBin;
     EXPECT_TRUE(fromBin.loadBinary("gtest_arr.bin"));
-    EXPECT_EQ(fromBin.values(), arr.values());
+    EXPECT_EQ(fromBin.toString(), arr.toString());
+    EXPECT_EQ(fromBin.length(), arr.length());
+    EXPECT_EQ(fromBin.get(1), arr.get(1));
 
     EXPECT_FALSE(fromText.loadText("missing_file_xyz.txt"));
     EXPECT_FALSE(fromBin.loadBinary("missing_file_xyz.bin"));
@@ -96,7 +100,7 @@ TEST(ArrayStructureTest, SerializationTextAndBinary) {
     EXPECT_FALSE(fromBin.loadBinary("gtest_bad_arr.bin"));
 }
 
-// тесты односвязного списка
+//односвязный список
 TEST(SinglyLinkedListTest, OperationsAndErrors) {
     SinglyLinkedList list;
     EXPECT_TRUE(list.empty());
@@ -167,7 +171,7 @@ TEST(SinglyLinkedListTest, CopyMoveAndSerialization) {
     EXPECT_FALSE(fromBin.loadBinary("missing.bin"));
 }
 
-// тесты двусвязного списка
+//двусвязный список
 TEST(DoublyLinkedListTest, OperationsAndSerialization) {
     DoublyLinkedList list;
     EXPECT_THROW(list.removeHead(), runtime_error);
@@ -224,7 +228,7 @@ TEST(DoublyLinkedListTest, OperationsAndSerialization) {
     EXPECT_FALSE(fromBin.loadBinary("missing.bin"));
 }
 
-// тесты стека и очереди
+//стек и очередь
 TEST(StackAndQueueTest, OperationsAndSerialization) {
     StackStructure st;
     EXPECT_TRUE(st.empty());
@@ -271,7 +275,7 @@ TEST(StackAndQueueTest, OperationsAndSerialization) {
     EXPECT_EQ(qBin.values(), (vector<string>{"one", "two"}));
 }
 
-// тесты полного бинарного дерева
+//дерево
 TEST(CompleteBinaryTreeTest, InsertFindCompleteAndSerialization) {
     CompleteBinaryTree tree;
     EXPECT_TRUE(tree.empty());
@@ -309,7 +313,7 @@ TEST(CompleteBinaryTreeTest, InsertFindCompleteAndSerialization) {
     EXPECT_TRUE(tree.empty());
 }
 
-// тесты хеш-таблиц
+//хеш-таблицы
 TEST(HashTableTest, LinearProbingOperationsAndSerialization) {
     LinearProbingHashTable ht(5);
     EXPECT_TRUE(ht.empty());
@@ -339,7 +343,7 @@ TEST(HashTableTest, LinearProbingOperationsAndSerialization) {
     EXPECT_TRUE(htBin.loadBinary("gtest_linhash.bin"));
     EXPECT_EQ(htBin.find(6).value(), "B");
 
-    // заполнение всей таблицы и проверка переполнения
+    //проверка переполнения
     LinearProbingHashTable full(2);
     EXPECT_TRUE(full.insert(1, "1"));
     EXPECT_TRUE(full.insert(2, "2"));

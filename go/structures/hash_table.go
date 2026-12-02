@@ -73,14 +73,13 @@ func collectPairs(cells []hashEntry, count int) []hashPair {
 	return items
 }
 
-// LinearProbingHashTable реализует хеш-таблицу с линейным пробированием
+//линейное пробирование
 type LinearProbingHashTable struct {
 	cells  []hashEntry
 	size   int
 	probes int
 }
 
-// NewLinearProbingHashTable создает таблицу заданной вместимости
 func NewLinearProbingHashTable(capacity int) *LinearProbingHashTable {
 	if capacity < 2 {
 		capacity = 2
@@ -88,7 +87,6 @@ func NewLinearProbingHashTable(capacity int) *LinearProbingHashTable {
 	return &LinearProbingHashTable{cells: make([]hashEntry, capacity)}
 }
 
-// Insert вставляет пару ключ-значение или обновляет значение
 func (t *LinearProbingHashTable) Insert(key int, value string) bool {
 	capLen := len(t.cells)
 	start := positiveModulo(key, capLen)
@@ -125,7 +123,6 @@ func (t *LinearProbingHashTable) Insert(key int, value string) bool {
 	return false
 }
 
-// Find ищет значение по ключу
 func (t *LinearProbingHashTable) Find(key int) (string, bool) {
 	capLen := len(t.cells)
 	start := positiveModulo(key, capLen)
@@ -144,7 +141,6 @@ func (t *LinearProbingHashTable) Find(key int) (string, bool) {
 	return "", false
 }
 
-// Remove удаляет запись по ключу
 func (t *LinearProbingHashTable) Remove(key int) bool {
 	capLen := len(t.cells)
 	start := positiveModulo(key, capLen)
@@ -166,39 +162,30 @@ func (t *LinearProbingHashTable) Remove(key int) bool {
 	return false
 }
 
-// Size возвращает число элементов
 func (t *LinearProbingHashTable) Size() int { return t.size }
 
-// Capacity возвращает размер массива ячеек
 func (t *LinearProbingHashTable) Capacity() int { return len(t.cells) }
 
-// Empty проверяет таблицу на пустоту
 func (t *LinearProbingHashTable) Empty() bool { return t.size == 0 }
 
-// Probes возвращает число проб
 func (t *LinearProbingHashTable) Probes() int { return t.probes }
 
-// ResetProbes сбрасывает счетчик проб
 func (t *LinearProbingHashTable) ResetProbes() { t.probes = 0 }
 
-// Clear очищает таблицу
 func (t *LinearProbingHashTable) Clear() {
 	t.cells = make([]hashEntry, len(t.cells))
 	t.size = 0
 	t.probes = 0
 }
 
-// String возвращает строковое представление таблицы
 func (t *LinearProbingHashTable) String() string {
 	return formatHashCells(t.cells)
 }
 
-// SaveText сохраняет таблицу в текстовый файл
 func (t *LinearProbingHashTable) SaveText(filename string) error {
 	return savePairsText(filename, len(t.cells), collectPairs(t.cells, t.size))
 }
 
-// LoadText загружает таблицу из текстового файла
 func (t *LinearProbingHashTable) LoadText(filename string) error {
 	capacity, items, err := loadPairsText(filename)
 	if err != nil {
@@ -213,12 +200,10 @@ func (t *LinearProbingHashTable) LoadText(filename string) error {
 	return nil
 }
 
-// SaveBinary сохраняет таблицу в бинарный файл
 func (t *LinearProbingHashTable) SaveBinary(filename string) error {
 	return savePairsBinary(filename, len(t.cells), collectPairs(t.cells, t.size))
 }
 
-// LoadBinary загружает таблицу из бинарного файла
 func (t *LinearProbingHashTable) LoadBinary(filename string) error {
 	capacity, items, err := loadPairsBinary(filename)
 	if err != nil {
@@ -233,14 +218,13 @@ func (t *LinearProbingHashTable) LoadBinary(filename string) error {
 	return nil
 }
 
-// DoubleHashingHashTable реализует хеш-таблицу с двойным хешированием
+//двойное хеширование
 type DoubleHashingHashTable struct {
 	cells  []hashEntry
 	size   int
 	probes int
 }
 
-// NewDoubleHashingHashTable создает таблицу с простым размером
 func NewDoubleHashingHashTable(capacity int) *DoubleHashingHashTable {
 	if capacity < 3 {
 		capacity = 3
@@ -252,7 +236,6 @@ func (t *DoubleHashingHashTable) secondHash(key int) int {
 	return 1 + positiveModulo(key*37+17, len(t.cells)-1)
 }
 
-// Insert вставляет пару ключ-значение или обновляет значение
 func (t *DoubleHashingHashTable) Insert(key int, value string) bool {
 	capLen := len(t.cells)
 	start := positiveModulo(key, capLen)
@@ -290,7 +273,6 @@ func (t *DoubleHashingHashTable) Insert(key int, value string) bool {
 	return false
 }
 
-// Find ищет значение по ключу
 func (t *DoubleHashingHashTable) Find(key int) (string, bool) {
 	capLen := len(t.cells)
 	start := positiveModulo(key, capLen)
@@ -310,7 +292,6 @@ func (t *DoubleHashingHashTable) Find(key int) (string, bool) {
 	return "", false
 }
 
-// Remove удаляет запись по ключу
 func (t *DoubleHashingHashTable) Remove(key int) bool {
 	capLen := len(t.cells)
 	start := positiveModulo(key, capLen)
@@ -333,39 +314,30 @@ func (t *DoubleHashingHashTable) Remove(key int) bool {
 	return false
 }
 
-// Size возвращает число элементов
 func (t *DoubleHashingHashTable) Size() int { return t.size }
 
-// Capacity возвращает размер массива ячеек
 func (t *DoubleHashingHashTable) Capacity() int { return len(t.cells) }
 
-// Empty проверяет таблицу на пустоту
 func (t *DoubleHashingHashTable) Empty() bool { return t.size == 0 }
 
-// Probes возвращает число проб
 func (t *DoubleHashingHashTable) Probes() int { return t.probes }
 
-// ResetProbes сбрасывает счетчик проб
 func (t *DoubleHashingHashTable) ResetProbes() { t.probes = 0 }
 
-// Clear очищает таблицу
 func (t *DoubleHashingHashTable) Clear() {
 	t.cells = make([]hashEntry, len(t.cells))
 	t.size = 0
 	t.probes = 0
 }
 
-// String возвращает строковое представление таблицы
 func (t *DoubleHashingHashTable) String() string {
 	return formatHashCells(t.cells)
 }
 
-// SaveText сохраняет таблицу в текстовый файл
 func (t *DoubleHashingHashTable) SaveText(filename string) error {
 	return savePairsText(filename, len(t.cells), collectPairs(t.cells, t.size))
 }
 
-// LoadText загружает таблицу из текстового файла
 func (t *DoubleHashingHashTable) LoadText(filename string) error {
 	capacity, items, err := loadPairsText(filename)
 	if err != nil {
@@ -383,12 +355,10 @@ func (t *DoubleHashingHashTable) LoadText(filename string) error {
 	return nil
 }
 
-// SaveBinary сохраняет таблицу в бинарный файл
 func (t *DoubleHashingHashTable) SaveBinary(filename string) error {
 	return savePairsBinary(filename, len(t.cells), collectPairs(t.cells, t.size))
 }
 
-// LoadBinary загружает таблицу из бинарного файла
 func (t *DoubleHashingHashTable) LoadBinary(filename string) error {
 	capacity, items, err := loadPairsBinary(filename)
 	if err != nil {

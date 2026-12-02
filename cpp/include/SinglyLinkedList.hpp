@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// класс односвязного списка строк
 class SinglyLinkedList {
 public:
     SinglyLinkedList() = default;
@@ -39,7 +38,6 @@ public:
     bool loadBinary(const string& filename);
 
 private:
-    // узел односвязного списка
     struct Node {
         explicit Node(string nodeValue) : value(std::move(nodeValue)) {}
 

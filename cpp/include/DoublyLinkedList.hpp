@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// класс двусвязного списка строк
 class DoublyLinkedList {
 public:
     DoublyLinkedList() = default;
@@ -40,7 +39,6 @@ public:
     bool loadBinary(const string& filename);
 
 private:
-    // узел двусвязного списка
     struct Node {
         explicit Node(string nodeValue) : value(std::move(nodeValue)) {}
 

@@ -8,7 +8,6 @@
 
 using namespace std;
 
-// класс стека на базе односвязного списка
 class StackStructure {
 public:
     void push(const string& value);

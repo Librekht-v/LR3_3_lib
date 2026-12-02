@@ -8,7 +8,6 @@
 
 using namespace std;
 
-// класс очереди на базе двусвязного списка
 class QueueStructure {
 public:
     void push(const string& value);

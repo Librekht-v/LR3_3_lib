@@ -8,7 +8,6 @@
 
 using namespace std;
 
-// класс хеш-таблицы с двойным хешированием
 class DoubleHashingHashTable {
 public:
     explicit DoubleHashingHashTable(size_t capacity = 29);
@@ -34,7 +33,6 @@ public:
 private:
     enum class SlotState { Empty, Occupied, Deleted };
 
-    // ячейка хеш-таблицы
     struct Entry {
         SlotState state = SlotState::Empty;
         int key = 0;

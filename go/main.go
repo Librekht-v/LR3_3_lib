@@ -8,7 +8,7 @@ import (
 )
 
 func main() {
-	// демонстрация работы структур данных на языке go
+	//демо структур
 	arr := structures.NewArray()
 	arr.PushBack("alpha")
 	arr.PushBack("gamma")
@@ -55,7 +55,7 @@ func main() {
 	}
 	fmt.Printf("CompleteBinaryTree: %s (isComplete=%v)\n", tree.String(), tree.IsComplete())
 
-	// демонстрация текстовой и бинарной сериализации
+	//сериализация
 	fmt.Println("\n--- Сериализация и десериализация ---")
 	textPath := filepath.Join("/tmp", "lr3_go_arr.txt")
 	binPath := filepath.Join("/tmp", "lr3_go_arr.bin")

@@ -29,7 +29,6 @@ func TestArrayOperationsAndSerialization(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "start", removed)
 	assert.Equal(t, "[a, B, c]", arr.String())
-	assert.Equal(t, []string{"a", "B", "c"}, arr.Values())
 
 	assert.Error(t, arr.Insert(10, "x"))
 	_, err = arr.Get(10)
@@ -46,17 +45,35 @@ func TestArrayOperationsAndSerialization(t *testing.T) {
 	require.NoError(t, arr.SaveText(txtPath))
 	arrText := NewArray()
 	require.NoError(t, arrText.LoadText(txtPath))
-	assert.Equal(t, arr.Values(), arrText.Values())
+	assert.Equal(t, arr.String(), arrText.String())
+	assert.Equal(t, arr.Length(), arrText.Length())
 
 	require.NoError(t, arr.SaveBinary(binPath))
 	arrBin := NewArray()
 	require.NoError(t, arrBin.LoadBinary(binPath))
-	assert.Equal(t, arr.Values(), arrBin.Values())
+	assert.Equal(t, arr.String(), arrBin.String())
+	assert.Equal(t, arr.Length(), arrBin.Length())
 
 	assert.Error(t, arrText.LoadText(filepath.Join(dir, "missing.txt")))
 	assert.Error(t, arrBin.LoadBinary(filepath.Join(dir, "missing.bin")))
 
 	arr.Clear()
+	assert.True(t, arr.Empty())
+
+	//переход через границы блоков
+	for i := 0; i < 130; i++ {
+		arr.PushBack("v")
+	}
+	require.NoError(t, arr.Insert(0, "head"))
+	v0, err := arr.Get(0)
+	require.NoError(t, err)
+	assert.Equal(t, "head", v0)
+	_, err = arr.RemoveAt(0)
+	require.NoError(t, err)
+	for arr.Length() > 0 {
+		_, err = arr.RemoveAt(arr.Length() - 1)
+		require.NoError(t, err)
+	}
 	assert.True(t, arr.Empty())
 }
 
@@ -405,7 +422,7 @@ func TestHashTablesAndSerializationErrors(t *testing.T) {
 	dh.Clear()
 	assert.True(t, dh.Empty())
 
-	// проверка обработки поврежденных файлов
+	//проверка битых файлов
 	badText := filepath.Join(dir, "bad.txt")
 	require.NoError(t, os.WriteFile(badText, []byte("invalid\n"), 0o600))
 	assert.Error(t, NewArray().LoadText(badText))

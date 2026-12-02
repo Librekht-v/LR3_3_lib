@@ -6,14 +6,14 @@
 
 using namespace std;
 
-// конструктор копирования
+//КП
 DoublyLinkedList::DoublyLinkedList(const DoublyLinkedList& other) {
     for (const string& item : other.values()) {
         pushTail(item);
     }
 }
 
-// конструктор перемещения
+//КПЕР
 DoublyLinkedList::DoublyLinkedList(DoublyLinkedList&& other) noexcept
     : head_(other.head_), tail_(other.tail_), size_(other.size_) {
     other.head_ = nullptr;
@@ -21,7 +21,7 @@ DoublyLinkedList::DoublyLinkedList(DoublyLinkedList&& other) noexcept
     other.size_ = 0;
 }
 
-// оператор присваивания копированием
+//ОПК
 DoublyLinkedList& DoublyLinkedList::operator=(const DoublyLinkedList& other) {
     if (this == &other) {
         return *this;
@@ -33,7 +33,7 @@ DoublyLinkedList& DoublyLinkedList::operator=(const DoublyLinkedList& other) {
     return *this;
 }
 
-// оператор присваивания перемещением
+//ОПП
 DoublyLinkedList& DoublyLinkedList::operator=(DoublyLinkedList&& other) noexcept {
     if (this == &other) {
         return *this;
@@ -48,7 +48,7 @@ DoublyLinkedList& DoublyLinkedList::operator=(DoublyLinkedList&& other) noexcept
     return *this;
 }
 
-// деструктор удаляет все узлы
+//деструктор
 DoublyLinkedList::~DoublyLinkedList() {
     clear();
 }

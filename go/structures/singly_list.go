@@ -2,30 +2,26 @@ package structures
 
 import "errors"
 
-// singlyNode описывает узел односвязного списка
 type singlyNode struct {
 	value string
 	next  *singlyNode
 }
 
-// SinglyLinkedList реализует односвязный список строк
+//односвязный список
 type SinglyLinkedList struct {
 	head *singlyNode
 	size int
 }
 
-// NewSinglyLinkedList создает пустой односвязный список
 func NewSinglyLinkedList() *SinglyLinkedList {
 	return &SinglyLinkedList{}
 }
 
-// PushHead добавляет элемент в начало списка
 func (l *SinglyLinkedList) PushHead(value string) {
 	l.head = &singlyNode{value: value, next: l.head}
 	l.size++
 }
 
-// PushTail добавляет элемент в конец списка
 func (l *SinglyLinkedList) PushTail(value string) {
 	node := &singlyNode{value: value}
 	if l.head == nil {
@@ -41,7 +37,6 @@ func (l *SinglyLinkedList) PushTail(value string) {
 	l.size++
 }
 
-// InsertBefore вставляет элемент перед заданным значением
 func (l *SinglyLinkedList) InsertBefore(target, value string) error {
 	if l.head == nil {
 		return errors.New("список пуст")
@@ -62,7 +57,6 @@ func (l *SinglyLinkedList) InsertBefore(target, value string) error {
 	return nil
 }
 
-// InsertAfter вставляет элемент после заданного значения
 func (l *SinglyLinkedList) InsertAfter(target, value string) error {
 	cur := l.head
 	for cur != nil && cur.value != target {
@@ -76,7 +70,6 @@ func (l *SinglyLinkedList) InsertAfter(target, value string) error {
 	return nil
 }
 
-// RemoveHead удаляет первый элемент списка
 func (l *SinglyLinkedList) RemoveHead() (string, error) {
 	if l.head == nil {
 		return "", errors.New("список пуст")
@@ -87,7 +80,6 @@ func (l *SinglyLinkedList) RemoveHead() (string, error) {
 	return removed, nil
 }
 
-// RemoveTail удаляет последний элемент списка
 func (l *SinglyLinkedList) RemoveTail() (string, error) {
 	if l.head == nil {
 		return "", errors.New("список пуст")
@@ -105,7 +97,6 @@ func (l *SinglyLinkedList) RemoveTail() (string, error) {
 	return removed, nil
 }
 
-// RemoveBefore удаляет элемент перед заданным значением
 func (l *SinglyLinkedList) RemoveBefore(target string) (string, error) {
 	if l.head == nil || l.head.value == target {
 		return "", errors.New("перед целевым значением нет элемента")
@@ -126,7 +117,6 @@ func (l *SinglyLinkedList) RemoveBefore(target string) (string, error) {
 	return removed, nil
 }
 
-// RemoveAfter удаляет элемент после заданного значения
 func (l *SinglyLinkedList) RemoveAfter(target string) (string, error) {
 	cur := l.head
 	for cur != nil && cur.value != target {
@@ -144,7 +134,6 @@ func (l *SinglyLinkedList) RemoveAfter(target string) (string, error) {
 	return removed, nil
 }
 
-// RemoveValue удаляет первое вхождение значения
 func (l *SinglyLinkedList) RemoveValue(value string) bool {
 	if l.head == nil {
 		return false
@@ -165,7 +154,6 @@ func (l *SinglyLinkedList) RemoveValue(value string) bool {
 	return true
 }
 
-// Find возвращает индекс элемента или -1
 func (l *SinglyLinkedList) Find(value string) int {
 	cur := l.head
 	idx := 0
@@ -179,7 +167,6 @@ func (l *SinglyLinkedList) Find(value string) int {
 	return -1
 }
 
-// HeadValue возвращает значение головы списка
 func (l *SinglyLinkedList) HeadValue() (string, error) {
 	if l.head == nil {
 		return "", errors.New("список пуст")
@@ -187,23 +174,19 @@ func (l *SinglyLinkedList) HeadValue() (string, error) {
 	return l.head.value, nil
 }
 
-// Length возвращает длину списка
 func (l *SinglyLinkedList) Length() int {
 	return l.size
 }
 
-// Empty проверяет список на пустоту
 func (l *SinglyLinkedList) Empty() bool {
 	return l.head == nil
 }
 
-// Clear очищает список
 func (l *SinglyLinkedList) Clear() {
 	l.head = nil
 	l.size = 0
 }
 
-// Values возвращает срез значений списка
 func (l *SinglyLinkedList) Values() []string {
 	out := make([]string, 0, l.size)
 	cur := l.head
@@ -214,17 +197,14 @@ func (l *SinglyLinkedList) Values() []string {
 	return out
 }
 
-// String возвращает строковое представление списка
 func (l *SinglyLinkedList) String() string {
 	return joinValues(l.Values())
 }
 
-// SaveText сохраняет список в текстовый файл
 func (l *SinglyLinkedList) SaveText(filename string) error {
 	return saveStringsText(filename, l.Values())
 }
 
-// LoadText загружает список из текстового файла
 func (l *SinglyLinkedList) LoadText(filename string) error {
 	items, err := loadStringsText(filename)
 	if err != nil {
@@ -237,12 +217,10 @@ func (l *SinglyLinkedList) LoadText(filename string) error {
 	return nil
 }
 
-// SaveBinary сохраняет список в бинарный файл
 func (l *SinglyLinkedList) SaveBinary(filename string) error {
 	return saveStringsBinary(filename, l.Values())
 }
 
-// LoadBinary загружает список из бинарного файла
 func (l *SinglyLinkedList) LoadBinary(filename string) error {
 	items, err := loadStringsBinary(filename)
 	if err != nil {

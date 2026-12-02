@@ -13,7 +13,6 @@
 
 using namespace std;
 
-// бенчмарк добавления в конец массива
 static void BM_ArrayPushBack(benchmark::State& state) {
     int count = static_cast<int>(state.range(0));
     for (auto _ : state) {
@@ -26,7 +25,6 @@ static void BM_ArrayPushBack(benchmark::State& state) {
 }
 BENCHMARK(BM_ArrayPushBack)->Arg(100)->Arg(1000)->Arg(5000);
 
-// бенчмарк вставки в начало односвязного списка
 static void BM_SinglyListPushHead(benchmark::State& state) {
     int count = static_cast<int>(state.range(0));
     for (auto _ : state) {
@@ -39,7 +37,6 @@ static void BM_SinglyListPushHead(benchmark::State& state) {
 }
 BENCHMARK(BM_SinglyListPushHead)->Arg(100)->Arg(1000)->Arg(5000);
 
-// бенчмарк добавления в конец двусвязного списка
 static void BM_DoublyListPushTail(benchmark::State& state) {
     int count = static_cast<int>(state.range(0));
     for (auto _ : state) {
@@ -52,7 +49,6 @@ static void BM_DoublyListPushTail(benchmark::State& state) {
 }
 BENCHMARK(BM_DoublyListPushTail)->Arg(100)->Arg(1000)->Arg(5000);
 
-// бенчмарк работы стека
 static void BM_StackPushPop(benchmark::State& state) {
     int count = static_cast<int>(state.range(0));
     for (auto _ : state) {
@@ -67,7 +63,6 @@ static void BM_StackPushPop(benchmark::State& state) {
 }
 BENCHMARK(BM_StackPushPop)->Arg(100)->Arg(1000);
 
-// бенчмарк работы очереди
 static void BM_QueuePushPop(benchmark::State& state) {
     int count = static_cast<int>(state.range(0));
     for (auto _ : state) {
@@ -82,7 +77,6 @@ static void BM_QueuePushPop(benchmark::State& state) {
 }
 BENCHMARK(BM_QueuePushPop)->Arg(100)->Arg(1000);
 
-// бенчмарк вставки и поиска в полном бинарном дереве
 static void BM_CompleteTreeInsert(benchmark::State& state) {
     int count = static_cast<int>(state.range(0));
     for (auto _ : state) {
@@ -95,7 +89,6 @@ static void BM_CompleteTreeInsert(benchmark::State& state) {
 }
 BENCHMARK(BM_CompleteTreeInsert)->Arg(100)->Arg(1000);
 
-// бенчмарк линейного пробирования
 static void BM_LinearHashInsertFind(benchmark::State& state) {
     int count = static_cast<int>(state.range(0));
     for (auto _ : state) {
@@ -110,7 +103,6 @@ static void BM_LinearHashInsertFind(benchmark::State& state) {
 }
 BENCHMARK(BM_LinearHashInsertFind)->Arg(100)->Arg(1000);
 
-// бенчмарк двойного хеширования
 static void BM_DoubleHashInsertFind(benchmark::State& state) {
     int count = static_cast<int>(state.range(0));
     for (auto _ : state) {

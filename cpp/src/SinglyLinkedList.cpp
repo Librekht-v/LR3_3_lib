@@ -6,21 +6,21 @@
 
 using namespace std;
 
-// конструктор копирования
+//КП
 SinglyLinkedList::SinglyLinkedList(const SinglyLinkedList& other) {
     for (const string& item : other.values()) {
         pushTail(item);
     }
 }
 
-// конструктор перемещения
+//КПЕР
 SinglyLinkedList::SinglyLinkedList(SinglyLinkedList&& other) noexcept
     : head_(other.head_), size_(other.size_) {
     other.head_ = nullptr;
     other.size_ = 0;
 }
 
-// оператор присваивания копированием
+//ОПК
 SinglyLinkedList& SinglyLinkedList::operator=(const SinglyLinkedList& other) {
     if (this == &other) {
         return *this;
@@ -31,7 +31,7 @@ SinglyLinkedList& SinglyLinkedList::operator=(const SinglyLinkedList& other) {
     return *this;
 }
 
-// оператор присваивания перемещением
+//ОПП
 SinglyLinkedList& SinglyLinkedList::operator=(SinglyLinkedList&& other) noexcept {
     if (this == &other) {
         return *this;
@@ -44,7 +44,7 @@ SinglyLinkedList& SinglyLinkedList::operator=(SinglyLinkedList&& other) noexcept
     return *this;
 }
 
-// деструктор очищает все узлы
+//деструктор
 SinglyLinkedList::~SinglyLinkedList() {
     clear();
 }

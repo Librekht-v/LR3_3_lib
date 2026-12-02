@@ -13,18 +13,16 @@ import (
 
 const maxCollectionSize = 10000000
 
-// hashPair хранит пару ключ-значение для сериализации хеш-таблицы
+//пара ключ-значение
 type hashPair struct {
 	key   int
 	value string
 }
 
-// joinValues объединяет элементы в строку вида [a, b]
 func joinValues(values []string) string {
 	return "[" + strings.Join(values, ", ") + "]"
 }
 
-// escapeLine экранирует переводы строк и обратные слеши
 func escapeLine(text string) string {
 	var out strings.Builder
 	for i := 0; i < len(text); i++ {
@@ -42,7 +40,6 @@ func escapeLine(text string) string {
 	return out.String()
 }
 
-// unescapeLine восстанавливает строку из текстового представления
 func unescapeLine(text string) string {
 	var out strings.Builder
 	for i := 0; i < len(text); i++ {
@@ -67,7 +64,6 @@ func unescapeLine(text string) string {
 	return out.String()
 }
 
-// writeBinaryString записывает строку с префиксом длины в бинарный поток
 func writeBinaryString(w io.Writer, text string) error {
 	length := uint64(len(text))
 	if err := binary.Write(w, binary.LittleEndian, length); err != nil {
@@ -81,7 +77,6 @@ func writeBinaryString(w io.Writer, text string) error {
 	return nil
 }
 
-// readBinaryString считывает строку из бинарного потока с проверкой размера
 func readBinaryString(r io.Reader) (string, error) {
 	var length uint64
 	if err := binary.Read(r, binary.LittleEndian, &length); err != nil {
@@ -100,7 +95,6 @@ func readBinaryString(r io.Reader) (string, error) {
 	return string(buf), nil
 }
 
-// saveStringsText сохраняет список строк в текстовый файл
 func saveStringsText(filename string, items []string) error {
 	file, err := os.Create(filename)
 	if err != nil {
@@ -120,7 +114,6 @@ func saveStringsText(filename string, items []string) error {
 	return writer.Flush()
 }
 
-// loadStringsText загружает список строк из текстового файла
 func loadStringsText(filename string) ([]string, error) {
 	file, err := os.Open(filename)
 	if err != nil {
@@ -149,7 +142,6 @@ func loadStringsText(filename string) ([]string, error) {
 	return items, nil
 }
 
-// saveStringsBinary сохраняет список строк в бинарный файл
 func saveStringsBinary(filename string, items []string) error {
 	file, err := os.Create(filename)
 	if err != nil {
@@ -169,7 +161,6 @@ func saveStringsBinary(filename string, items []string) error {
 	return nil
 }
 
-// loadStringsBinary загружает список строк из бинарного файла
 func loadStringsBinary(filename string) ([]string, error) {
 	file, err := os.Open(filename)
 	if err != nil {
@@ -195,7 +186,6 @@ func loadStringsBinary(filename string) ([]string, error) {
 	return items, nil
 }
 
-// savePairsText сохраняет пары ключ-значение в текстовый файл
 func savePairsText(filename string, capacity int, items []hashPair) error {
 	file, err := os.Create(filename)
 	if err != nil {
@@ -215,7 +205,6 @@ func savePairsText(filename string, capacity int, items []hashPair) error {
 	return writer.Flush()
 }
 
-// loadPairsText загружает пары ключ-значение из текстового файла
 func loadPairsText(filename string) (int, []hashPair, error) {
 	file, err := os.Open(filename)
 	if err != nil {
@@ -255,7 +244,6 @@ func loadPairsText(filename string) (int, []hashPair, error) {
 	return capacity, items, scanner.Err()
 }
 
-// savePairsBinary сохраняет пары ключ-значение в бинарный файл
 func savePairsBinary(filename string, capacity int, items []hashPair) error {
 	file, err := os.Create(filename)
 	if err != nil {
@@ -280,7 +268,6 @@ func savePairsBinary(filename string, capacity int, items []hashPair) error {
 	return nil
 }
 
-// loadPairsBinary загружает пары ключ-значение из бинарного файла
 func loadPairsBinary(filename string) (int, []hashPair, error) {
 	file, err := os.Open(filename)
 	if err != nil {

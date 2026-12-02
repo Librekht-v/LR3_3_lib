@@ -2,26 +2,23 @@ package structures
 
 import "errors"
 
-// doublyNode описывает узел двусвязного списка
 type doublyNode struct {
 	value string
 	prev  *doublyNode
 	next  *doublyNode
 }
 
-// DoublyLinkedList реализует двусвязный список строк
+//двусвязный список
 type DoublyLinkedList struct {
 	head *doublyNode
 	tail *doublyNode
 	size int
 }
 
-// NewDoublyLinkedList создает пустой двусвязный список
 func NewDoublyLinkedList() *DoublyLinkedList {
 	return &DoublyLinkedList{}
 }
 
-// PushHead добавляет элемент в начало списка
 func (l *DoublyLinkedList) PushHead(value string) {
 	node := &doublyNode{value: value, next: l.head}
 	if l.head != nil {
@@ -33,7 +30,6 @@ func (l *DoublyLinkedList) PushHead(value string) {
 	l.size++
 }
 
-// PushTail добавляет элемент в конец списка
 func (l *DoublyLinkedList) PushTail(value string) {
 	node := &doublyNode{value: value, prev: l.tail}
 	if l.tail != nil {
@@ -72,7 +68,6 @@ func (l *DoublyLinkedList) unlink(node *doublyNode) string {
 	return removed
 }
 
-// InsertBefore вставляет элемент перед заданным значением
 func (l *DoublyLinkedList) InsertBefore(target, value string) error {
 	targetNode := l.findNode(target)
 	if targetNode == nil {
@@ -89,7 +84,6 @@ func (l *DoublyLinkedList) InsertBefore(target, value string) error {
 	return nil
 }
 
-// InsertAfter вставляет элемент после заданного значения
 func (l *DoublyLinkedList) InsertAfter(target, value string) error {
 	targetNode := l.findNode(target)
 	if targetNode == nil {
@@ -106,7 +100,6 @@ func (l *DoublyLinkedList) InsertAfter(target, value string) error {
 	return nil
 }
 
-// RemoveHead удаляет первый элемент списка
 func (l *DoublyLinkedList) RemoveHead() (string, error) {
 	if l.head == nil {
 		return "", errors.New("список пуст")
@@ -114,7 +107,6 @@ func (l *DoublyLinkedList) RemoveHead() (string, error) {
 	return l.unlink(l.head), nil
 }
 
-// RemoveTail удаляет последний элемент списка
 func (l *DoublyLinkedList) RemoveTail() (string, error) {
 	if l.tail == nil {
 		return "", errors.New("список пуст")
@@ -122,7 +114,6 @@ func (l *DoublyLinkedList) RemoveTail() (string, error) {
 	return l.unlink(l.tail), nil
 }
 
-// RemoveBefore удаляет элемент перед заданным значением
 func (l *DoublyLinkedList) RemoveBefore(target string) (string, error) {
 	targetNode := l.findNode(target)
 	if targetNode == nil {
@@ -134,7 +125,6 @@ func (l *DoublyLinkedList) RemoveBefore(target string) (string, error) {
 	return l.unlink(targetNode.prev), nil
 }
 
-// RemoveAfter удаляет элемент после заданного значения
 func (l *DoublyLinkedList) RemoveAfter(target string) (string, error) {
 	targetNode := l.findNode(target)
 	if targetNode == nil {
@@ -146,7 +136,6 @@ func (l *DoublyLinkedList) RemoveAfter(target string) (string, error) {
 	return l.unlink(targetNode.next), nil
 }
 
-// RemoveValue удаляет элемент по значению
 func (l *DoublyLinkedList) RemoveValue(value string) bool {
 	node := l.findNode(value)
 	if node == nil {
@@ -156,7 +145,6 @@ func (l *DoublyLinkedList) RemoveValue(value string) bool {
 	return true
 }
 
-// Find ищет элемент и возвращает индекс или -1
 func (l *DoublyLinkedList) Find(value string) int {
 	cur := l.head
 	idx := 0
@@ -170,7 +158,6 @@ func (l *DoublyLinkedList) Find(value string) int {
 	return -1
 }
 
-// HeadValue возвращает значение первого элемента
 func (l *DoublyLinkedList) HeadValue() (string, error) {
 	if l.head == nil {
 		return "", errors.New("список пуст")
@@ -178,24 +165,20 @@ func (l *DoublyLinkedList) HeadValue() (string, error) {
 	return l.head.value, nil
 }
 
-// Length возвращает длину списка
 func (l *DoublyLinkedList) Length() int {
 	return l.size
 }
 
-// Empty проверяет список на пустоту
 func (l *DoublyLinkedList) Empty() bool {
 	return l.head == nil
 }
 
-// Clear очищает список
 func (l *DoublyLinkedList) Clear() {
 	l.head = nil
 	l.tail = nil
 	l.size = 0
 }
 
-// Values возвращает элементы в прямом порядке
 func (l *DoublyLinkedList) Values() []string {
 	out := make([]string, 0, l.size)
 	cur := l.head
@@ -206,7 +189,6 @@ func (l *DoublyLinkedList) Values() []string {
 	return out
 }
 
-// ValuesReverse возвращает элементы в обратном порядке
 func (l *DoublyLinkedList) ValuesReverse() []string {
 	out := make([]string, 0, l.size)
 	cur := l.tail
@@ -217,17 +199,14 @@ func (l *DoublyLinkedList) ValuesReverse() []string {
 	return out
 }
 
-// String возвращает строковое представление списка
 func (l *DoublyLinkedList) String() string {
 	return joinValues(l.Values())
 }
 
-// SaveText сохраняет список в текстовый файл
 func (l *DoublyLinkedList) SaveText(filename string) error {
 	return saveStringsText(filename, l.Values())
 }
 
-// LoadText загружает список из текстового файла
 func (l *DoublyLinkedList) LoadText(filename string) error {
 	items, err := loadStringsText(filename)
 	if err != nil {
@@ -240,12 +219,10 @@ func (l *DoublyLinkedList) LoadText(filename string) error {
 	return nil
 }
 
-// SaveBinary сохраняет список в бинарный файл
 func (l *DoublyLinkedList) SaveBinary(filename string) error {
 	return saveStringsBinary(filename, l.Values())
 }
 
-// LoadBinary загружает список из бинарного файла
 func (l *DoublyLinkedList) LoadBinary(filename string) error {
 	items, err := loadStringsBinary(filename)
 	if err != nil {

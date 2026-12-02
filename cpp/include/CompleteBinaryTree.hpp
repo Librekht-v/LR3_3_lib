@@ -7,7 +7,6 @@
 
 using namespace std;
 
-// класс полного бинарного дерева (вариант из лр1)
 class CompleteBinaryTree {
 public:
     CompleteBinaryTree() = default;
@@ -32,7 +31,6 @@ public:
     bool loadBinary(const string& filename);
 
 private:
-    // узел бинарного дерева
     struct Node {
         explicit Node(string val) : value(std::move(val)) {}
 

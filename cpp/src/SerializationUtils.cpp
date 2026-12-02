@@ -6,7 +6,7 @@
 using namespace std;
 
 namespace {
-// ограничение размера при чтении из файла для защиты памяти
+//лимит размера при чтении
 const uint64_t kMaxCollectionSize = 10000000ULL;
 }
 
